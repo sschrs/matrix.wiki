@@ -65,6 +65,109 @@ mx := matrix.Matrix{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}
 resultMatrix := mx.Multiply(10)
 ```
 
+## Dividing the Matrix by a Number
+```go
+func (matrix Matrix) Divide(value float64) Matrix
+```
+The Divide function divides all values in the matrix and the value given as a parameter and returns the result matrix.
+```go
+mx := matrix.Matrix{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}
+resultMatrix := mx.Divide(10)
+```
+
+# Transpose
+```go
+func (matrix Matrix) T() Matrix
+```
+T function returns the transpose of a matrix
+```go
+mx := matrix.Matrix{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}
+resultMatrix := mx.T()
+```
+
+# Inverse
+```go
+func (matrix Matrix) Inv() Matrix
+```
+Inv function returns the inverse of a matrix. 
+```go
+mx := matrix.Matrix{{20, 30, 40}, {7, 5, 6}, {1, 8, 9}}
+resultMatrix := mx.Inv()
+```
+If the determinant of a matrix is 0, it cannot be inverted. If an inverse of a matrix with a determinant of 0 is attempted, the program will end with a panic. The Det() function can be used to check the determinant.
+```go
+mx := matrix.Matrix{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}
+resultMatrix := mx.Inv() // Because the determinant is 0, the program is terminated with panic.
+```
+
+# Conversion to Lower and Upper Triangle Matrix
+## Upper Triangle Matrix
+```go
+func (matrix Matrix) UpperTriangle() Matrix
+```
+UpperTriangle function creates the upper triangle matrix and returns the result matrix
+```go
+mx := matrix.Matrix{{1, 2, 3}, {4, 5, 6}, {7, 8, 9}}
+resultMatrix := mx.UpperTriangle()
+```
+
+<table>
+  <tbody>
+    <tr>
+     <td>1</td>
+     <td>2</td>
+     <td>3</td>
+    </tr>
+    <tr>
+     <td>0</td>
+     <td>-3</td>
+     <td>-6</td>
+    </tr>
+    <tr>
+     <td>0</td>
+     <td>0</td>
+     <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+## Lower Triangle Matrix
+```go
+func (matrix Matrix) LowerTriangle() Matrix
+```
+LowerTriangle function creates the lower triangle matrix and returns the result matrix
+```go
+mx := matrix.Matrix{{9, 8, 7}, {6, 5, 4}, {3, 2, 1}}
+resultMatrix := mx.LowerTriangle()
+```
+
+<table>
+  <tbody>
+    <tr>
+     <td>0</td>
+     <td>0</td>
+     <td>0</td>
+    </tr>
+    <tr>
+     <td>-6</td>
+     <td>-3</td>
+     <td>0</td>
+    </tr>
+    <tr>
+     <td>3</td>
+     <td>2</td>
+     <td>1</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
+
+
+
 
 
 
